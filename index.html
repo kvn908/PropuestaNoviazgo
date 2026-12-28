@@ -11,7 +11,16 @@ body{margin:0;height:100vh;font-family:Arial,sans-serif;display:flex;justify-con
 @keyframes fall{to{transform:translateY(100vh);opacity:0}}
 .container{display:none;position:absolute;z-index:2;text-align:center;}
 .active{display:block;}
-.card{width:420px;height:420px;background:#fff;position:relative;transform:rotate(-45deg);margin:auto;border-radius:25px;}
+.card {
+    width: 420px;
+    height: 420px;
+    background: #fff;
+    position: relative;
+    transform: rotate(-45deg);
+    margin: auto;
+    border-radius: 25px;
+}
+
 .card::before,.card::after{content:"";width:420px;height:420px;background:#fff;border-radius:50%;position:absolute;}
 .card::before{top:-210px;left:0;}.card::after{left:210px;top:0;}
 .content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:300px;text-align:center;z-index:10;}
@@ -41,15 +50,14 @@ h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
 
     /* Corazon principal */
     .card {
-        width: 240px;
-        height: 240px;
-        transform: rotate(-45deg);
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        margin: 0;
-        translate: -50% -50%;
-    }
+    width: 240px;
+    height: 240px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
 
     .card::before,
     .card::after {
@@ -96,53 +104,90 @@ h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
         touch-action: manipulation;
     }
 
-    /* Pantalla de la carta */
-    #pantalla5 {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100dvh;
-        overflow-y: auto;
-        background: #fff8ed;
-        z-index: 20;
-        -webkit-overflow-scrolling: touch;
-        touch-action: pan-y;
-overscroll-behavior: contain;
+    /* CARTA ADAPTADA A MOVILES */
 
-    }
+#pantalla5 {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
 
-    /* Quitamos la forma de corazon solo en la carta */
-    #pantalla5 .card {
-        position: static;
-        
-        transform: none;
-        width: 100%;
-        height: auto;
-        min-height: 100%;
-        margin: 0;
-        background: transparent;
-        border-radius: 0;
-    }
+    margin: 0;
+    padding: 0;
 
-    #pantalla5 .card::before,
-    #pantalla5 .card::after {
-        display: none;
-    }
+    background: #fff8ed;
+    z-index: 20;
 
-    /* Carta completa */
-    #pantalla5 .content.carta {
-        position: static;
-        transform: none;
-        width: 100%;
-        min-height: 100%;
-        box-sizing: border-box;
-        padding: 35px 24px 60px;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        background: #fff8ed;
-        height: auto;
-    }
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+}
+
+/* El contenedor deja de ser un corazon */
+#pantalla5 .card {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    top: auto;
+    left: auto;
+
+    transform: none;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    box-sizing: border-box;
+}
+
+/* Eliminamos las partes del corazon */
+#pantalla5 .card::before,
+#pantalla5 .card::after {
+    display: none;
+}
+
+/* Contenido de la carta */
+#pantalla5 .content.carta {
+    position: relative;
+    display: block;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    max-width: none;
+
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 35px 22px 60px;
+
+    transform: none;
+
+    box-sizing: border-box;
+
+    background: #fff8ed;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    text-align: left;
+    font-family: Georgia, serif;
+    color: #333;
+}
 
     #pantalla5 .carta h1 {
         font-size: 26px;
@@ -164,11 +209,19 @@ overscroll-behavior: contain;
         display: block;
     }
 
+    #pantalla5 {
+        display: none;
+    }
+
     #pantalla5.active {
         display: block;
     }
-}
 
+    #pantalla5 .content.carta {
+        top: auto;
+        left: auto;
+    }
+}
 </style>
 </head>
 <body>
