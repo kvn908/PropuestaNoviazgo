@@ -104,122 +104,70 @@ h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
         touch-action: manipulation;
     }
 
-    /* CARTA ADAPTADA A MOVILES */
+   
+/* CARTA INDEPENDIENTE DEL CORAZON */
 
 #pantalla5 {
+    display: none;
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100vh;
     height: 100dvh;
-
+    z-index: 100;
     margin: 0;
     padding: 0;
-
-    background: #fff8ed;
-    z-index: 20;
-
     overflow-x: hidden;
     overflow-y: auto;
-
+    box-sizing: border-box;
+    background: #fff8ed;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
-    overscroll-behavior: contain;
 }
 
-/* El contenedor deja de ser un corazon */
-#pantalla5 .card {
-    position: relative;
+#pantalla5.active {
     display: block;
+}
 
-    width: 100%;
-    height: auto;
-    min-height: 0;
-
-    margin: 0;
-    padding: 0;
-
+#pantalla5 .carta {
+    display: block;
+    position: relative;
     top: auto;
     left: auto;
-
-    transform: none;
-
-    background: transparent;
-    border: none;
-    border-radius: 0;
-
-    box-sizing: border-box;
-}
-
-/* Eliminamos las partes del corazon */
-#pantalla5 .card::before,
-#pantalla5 .card::after {
-    display: none;
-}
-
-/* Contenido de la carta */
-#pantalla5 .content.carta {
-    position: relative;
-    display: block;
-
-    top: auto;
-    left: auto;
-
     width: 100%;
-    max-width: none;
-
+    max-width: 650px;
+    min-height: 100%;
     height: auto;
-    min-height: 0;
-
-    margin: 0;
-    padding: 35px 22px 60px;
-
-    transform: none;
-
+    margin: 0 auto;
+    padding: 35px 22px 70px;
     box-sizing: border-box;
-
+    transform: none;
     background: #fff8ed;
-
     border: none;
     border-radius: 0;
     box-shadow: none;
-
     text-align: left;
     font-family: Georgia, serif;
     color: #333;
 }
 
-    #pantalla5 .carta h1 {
-        font-size: 26px;
-        line-height: 1.4;
-    }
+#pantalla5 .carta h1 {
+    font-size: 26px;
+    line-height: 1.4;
+    text-align: center;
+}
 
-    #pantalla5 .carta p {
-        font-family: Georgia, serif;
-        font-size: 18px;
-        line-height: 1.7;
-        overflow-wrap: break-word;
-    }
+#pantalla5 .carta p {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #333;
+    overflow-wrap: break-word;
+}
 }
 @media screen and (max-width: 600px) {
-
-    .container.active:not(#pantalla5) {
-        position: fixed;
-        inset: 0;
-        display: block;
-    }
-
-    #pantalla5 {
-        display: none;
-    }
-
-    #pantalla5.active {
-        display: block;
-    }
-
-    #pantalla5 .content.carta {
-        top: auto;
-        left: auto;
+    #pantalla5 .carta {
+        padding: 35px 22px 70px;
     }
 }
 </style>
@@ -236,8 +184,13 @@ h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
 <div class="card"><div class="content">
 <img src="https://i.pinimg.com/736x/55/a7/09/55a709d365ef7e23e7bfe066ab03523d.jpg" class="gif-img">
 <h1>Anda… di que sí 🥺</h1>
-<div class="btn"><a href="#" onclick="mostrar('pantalla3'); return false;">Está bien</a><a id="btn-random" href="#">No</a></div>
-</div></div></div>
+<div class="btn">
+    <a href="#" onclick="mostrar('pantalla3'); return false;">Está bien</a>
+    <a id="btn-random" href="#">No</a>
+</div>
+</div>
+</div>
+</div>
 <div class="container" id="pantalla3">
 <div class="card"><div class="content">
 <img src="https://i.pinimg.com/736x/42/92/93/429293bb12eb2ceec00cc869ec026a60.jpg" class="gif-img">
@@ -252,8 +205,9 @@ h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
 <div class="btn"><a href="#" onclick="mostrar('pantalla5'); return false;">Leer carta 💌</a><a href="#" onclick="mostrar('pantalla1'); return false;">Cerrar</a></div>
 </div></div></div>
 <div class="container" id="pantalla5">
-<div class="card"><div class="content carta">
+<div class="carta">
 <h1>💌 Para ti</h1>
+
 <p style="text-align: right; font-size: 14px; margin-top: -10px;">Madrid, 29 de Diciembre de 2026</p>
 <p>
 Papita, <br><br>
@@ -274,8 +228,11 @@ Gracias por ser tú, y por permitirme estar en tu vida aunque sea un tonto ❤�
 Con todo mi amor, <br>
 —Kevin
 </p>
-<div class="btn"><a href="#" onclick="mostrar('pantalla1'); return false;">Cerrar</a></div>
-</div></div></div>
+<div class="btn">
+    <a href="#" onclick="mostrar('pantalla1'); return false;">Cerrar</a>
+</div>
+</div>
+</div>
 <script>
 function mostrar(id) {
 
