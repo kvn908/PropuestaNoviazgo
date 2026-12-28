@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Puedo ser tu novio? ❤️</title>
+<style>
+body{margin:0;height:100vh;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;overflow:hidden;background:linear-gradient(135deg,#ff4d6d,#ff758f);}
+.roses{position:fixed;width:100%;height:100%;pointer-events:none;z-index:1;}
+.rose{position:absolute;top:-10px;font-size:22px;opacity:.8;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(100vh);opacity:0}}
+.container{display:none;position:absolute;z-index:2;text-align:center;}
+.active{display:block;}
+.card{width:420px;height:420px;background:#fff;position:relative;transform:rotate(-45deg);margin:auto;border-radius:25px;}
+.card::before,.card::after{content:"";width:420px;height:420px;background:#fff;border-radius:50%;position:absolute;}
+.card::before{top:-210px;left:0;}.card::after{left:210px;top:0;}
+.content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:300px;text-align:center;z-index:10;}
+.carta{width:380px;min-height:500px;padding:30px 25px;background:#fffdf5;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:left;font-family:Georgia,serif;line-height:1.7;color:#333;border:2px solid #f0e6d2;}
+.carta h1{text-align:center;color:#cc0033;margin-bottom:20px;font-size:28px;}
+.carta p{font-size:16px;margin:0;}
+h1{font-size:30px;color:#cc0033;}p{color:#444;font-size:17px;}
+.btn a{display:inline-block;margin:8px;padding:8px 20px;background:linear-gradient(145deg,#ff4d6d,#e63956);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold;transition:all .2s ease;box-shadow:0 5px 0 #b82c44;}
+.btn a:active{transform:translateY(5px);box-shadow:0 0 0 #b82c44;}.btn a:hover{filter:brightness(1.1);}
+#btn-random{position:relative;}.gif-img{max-width:170px;margin-bottom:10px;border-radius:12px;}
+/* ADAPTACION PARA MOVILES */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .container {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Corazon principal */
+    .card {
+        width: 240px;
+        height: 240px;
+        transform: rotate(-45deg);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin: 0;
+        translate: -50% -50%;
+    }
+
+    .card::before,
+    .card::after {
+        width: 240px;
+        height: 240px;
+    }
+
+    .card::before {
+        top: -120px;
+        left: 0;
+    }
+
+    .card::after {
+        left: 120px;
+        top: 0;
+    }
+
+    /* Contenido del corazon */
+    .content {
+        width: 240px;
+        max-width: 90vw;
+    }
+
+    .content h1 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    .content p {
+        font-size: 15px;
+    }
+
+    .gif-img {
+        max-width: 115px;
+        max-height: 110px;
+        object-fit: contain;
+    }
+
+    /* Botones */
+    .btn a {
+        font-size: 12px;
+        padding: 12px 15px;
+        margin: 5px;
+        touch-action: manipulation;
+    }
+
+    /* Pantalla de la carta */
+    #pantalla5 {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        overflow-y: auto;
+        background: #fff8ed;
+        z-index: 20;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+overscroll-behavior: contain;
+
+    }
+
+    /* Quitamos la forma de corazon solo en la carta */
+    #pantalla5 .card {
+        position: static;
+        
+        transform: none;
+        width: 100%;
+        height: auto;
+        min-height: 100%;
+        margin: 0;
+        background: transparent;
+        border-radius: 0;
+    }
+
+    #pantalla5 .card::before,
+    #pantalla5 .card::after {
+        display: none;
+    }
+
+    /* Carta completa */
+    #pantalla5 .content.carta {
+        position: static;
+        transform: none;
+        width: 100%;
+        min-height: 100%;
+        box-sizing: border-box;
+        padding: 35px 24px 60px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: #fff8ed;
+        height: auto;
+    }
+
+    #pantalla5 .carta h1 {
+        font-size: 26px;
+        line-height: 1.4;
+    }
+
+    #pantalla5 .carta p {
+        font-family: Georgia, serif;
+        font-size: 18px;
+        line-height: 1.7;
+        overflow-wrap: break-word;
+    }
+}
+@media screen and (max-width: 600px) {
+
+    .container.active:not(#pantalla5) {
+        position: fixed;
+        inset: 0;
+        display: block;
+    }
+
+    #pantalla5.active {
+        display: block;
+    }
+}
+
+</style>
+</head>
+<body>
+<div class="roses" id="roses"></div>
+<div class="container active" id="pantalla1">
+<div class="card"><div class="content">
+<img src="https://i.pinimg.com/736x/4a/98/5d/4a985da9a2e0a309da532dfb735e6089.jpg" class="gif-img">
+<h1>¿Puedo ser tu novio? ❤️</h1>
+<div class="btn"><a href="#" onclick="mostrar('pantalla3'); return false;">Sí</a><a href="#" onclick="mostrar('pantalla2'); return false;">No</a></div>
+</div></div></div>
+<div class="container" id="pantalla2">
+<div class="card"><div class="content">
+<img src="https://i.pinimg.com/736x/55/a7/09/55a709d365ef7e23e7bfe066ab03523d.jpg" class="gif-img">
+<h1>Anda… di que sí 🥺</h1>
+<div class="btn"><a href="#" onclick="mostrar('pantalla3'); return false;">Está bien</a><a id="btn-random" href="#">No</a></div>
+</div></div></div>
+<div class="container" id="pantalla3">
+<div class="card"><div class="content">
+<img src="https://i.pinimg.com/736x/42/92/93/429293bb12eb2ceec00cc869ec026a60.jpg" class="gif-img">
+<h1>¡SÍÍ! 💖</h1>
+<div class="btn"><a href="#" onclick="mostrar('pantalla4'); return false;">Continuar</a></div>
+</div></div></div>
+<div class="container" id="pantalla4">
+<div class="card"><div class="content">
+<img src="https://i.pinimg.com/736x/dd/d4/da/ddd4dae9d74c52f40021840c5d59dc9d.jpg" class="gif-img">
+<h1>Te quiero mucho ❤️</h1>
+<p>Gracias por decir que sí ✨</p>
+<div class="btn"><a href="#" onclick="mostrar('pantalla5'); return false;">Leer carta 💌</a><a href="#" onclick="mostrar('pantalla1'); return false;">Cerrar</a></div>
+</div></div></div>
+<div class="container" id="pantalla5">
+<div class="card"><div class="content carta">
+<h1>💌 Para ti</h1>
+<p style="text-align: right; font-size: 14px; margin-top: -10px;">Madrid, 29 de Diciembre de 2026</p>
+<p>
+Papita, <br><br>
+Desde que llegaste a mi vida, cada día se ha vuelto más especial.  
+Me encanta todo de ti, se que no he sido el mejor contigo pero quiero seguir mejorando para hacerte feliz
+para hacerte reir, para estar junto a ti en cada momento. No puedo vivir sin ti y no quiero hacerlo,
+quiero que seas parte de mi vida para siempre, quiero que seamos felices juntos y que podamos cumplir todos nuestros sueños.  
+Por ello, hoy quiero pedirte algo muy importante ¿Me das otra oportunidad? 
+No me la mrezco, pero quiero demostrarte que puedo ser mejor y que puedo hacerte feliz.
+<br><br>
+Prometo cuidarte, apoyarte en todo, hacerte feliz y estar a tu lado siempre, en los días buenos y los difíciles.  
+En cada momento, quiero que sepas que eres la persona más importante para mí y que mi amor por ti no tiene limites papita.
+Quiero ser el motivo de tus risas y de tu felicidad, quiero ser tu lugar seguro y tu hogar siempre sin necesidad de peleas
+o malos entendidos, porque para mi es mas importante verte feliz que vernos discutir. 
+
+Gracias por ser tú, y por permitirme estar en tu vida aunque sea un tonto ❤️
+<br><br>
+Con todo mi amor, <br>
+—Kevin
+</p>
+<div class="btn"><a href="#" onclick="mostrar('pantalla1'); return false;">Cerrar</a></div>
+</div></div></div>
+<script>
+function mostrar(id) {
+
+    document.querySelectorAll('.container').forEach(c => {
+        c.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    const btn = document.getElementById('btn-random');
+
+    if (btn) {
+
+        btn.style.position = 'relative';
+        btn.style.left = 'auto';
+        btn.style.top = 'auto';
+
+        if (!btn.dataset.added) {
+
+            btn.addEventListener('mouseenter', randomPos);
+
+            btn.addEventListener('click', e => {
+                e.preventDefault();
+                randomPos();
+            });
+
+            btn.dataset.added = true;
+        }
+    }
+}
+function randomPos() {
+    const btn = document.getElementById('btn-random');
+
+    const margen = 20;
+
+    const maxX = Math.max(
+        0,
+        window.innerWidth - btn.offsetWidth - margen * 2
+    );
+
+    const maxY = Math.max(
+        0,
+        window.innerHeight - btn.offsetHeight - margen * 2
+    );
+
+    btn.style.position = 'fixed';
+
+    btn.style.left =
+        margen + Math.random() * maxX + 'px';
+
+    btn.style.top =
+        margen + Math.random() * maxY + 'px';
+
+    btn.style.zIndex = '100';
+}
+function createRose(){
+const r=document.createElement("div");r.classList.add("rose");r.innerHTML="🌹";
+r.style.left=Math.random()*100+"vw";
+r.style.animationDuration=(4+Math.random()*3)+"s";
+document.getElementById("roses").appendChild(r);
+setTimeout(()=>r.remove(),7000);
+}
+setInterval(createRose,500);
+</script>
+</body>
+</html>
